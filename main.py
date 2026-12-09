@@ -108,8 +108,12 @@ def main():
             out_dir = '/output'
         os.makedirs(out_dir, exist_ok=True)
         base = name[:-3] if name.endswith('.in') else name
-        with open(os.path.join(out_dir, base + '.out'), 'wb') as f:
+        out_path = os.path.join(out_dir, base + '.out')
+        with open(out_path, 'wb') as f:
             f.write(solve(data))
+        # The grader reads outputs as another user: make the file
+        # world-readable regardless of the process umask.
+        os.chmod(out_path, 0o644)
     else:
         sys.stdout.buffer.write(solve(sys.stdin.buffer.read()))
 
